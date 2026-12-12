@@ -562,6 +562,13 @@ button.st3{cursor:pointer;border-right:1px solid var(--line);padding-right:16px}
 /* Barra inferior: translúcida, nunca cobre o fim da tela */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html:not(.fx-lite) .nav{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}}
 .m3.pad{padding-bottom:56px}
+.ladder3{list-style:none;margin:16px 0 0;padding:0;position:relative}.ladder3:before{content:'';position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.ladder3 li{display:flex;gap:14px;align-items:flex-start;padding:8px 0;position:relative}.ladder3 .pt3 small{font-size:13.5px;line-height:1.4}
+.ladder3 .done .pn3{background:var(--brand);border-color:var(--brand);color:var(--brandink)}.ladder3 .done .pn3 .ic{width:18px;height:18px}
+.ladder3 .cur .pn3{background:var(--hero);border-color:var(--hero);color:#F7F5F0;box-shadow:0 0 0 4px rgba(208,180,122,.35)}
+.ladder3 em{font-style:normal;font-size:12px;font-weight:800;color:var(--brandink);background:var(--brand);border-radius:999px;padding:2px 10px;margin-top:6px;align-self:flex-start}
+.crit3{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}.crit3 li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.crit3 li>i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}.crit3 li .ic{width:20px;height:20px;color:var(--ok);flex:none}.crit3 li.ok span{color:var(--mut)}
 .ticket3,.today3{box-shadow:inset 0 0 0 1px rgba(208,180,122,.28)}
 .leave3{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:28px 0 8px;min-height:52px;background:none;border:0;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}.leave3 small{font-weight:500;font-size:12.5px}
 </style>
@@ -2792,6 +2799,19 @@ app.innerHTML=`<section class="wrap pad m3">
 <h2 class="sec3">${t2('p3_about')}</h2><div class="list2">${row2('go','audit','book',t2('m_aud'),t2('m_aud_s'))}</div>
 <p class="sub3 foot3">${ic('lock')} ${t2('p3_local')}</p>
 </section>`};
+/* ---------- TODOS OS CRITÉRIOS: a mesma régua da Evolução (prontidao), explicada degrau por degrau ---------- */
+Object.assign(T2.pt,{cr_t:'Todos os critérios',cr_s:'Como a MEL decide em que etapa você está. É a mesma régua da tela Evolução.',cr_back:'Evolução',
+cr_d0:'Ainda não há nenhuma prova de treino.',cr_d1:'Você já fez pelo menos 1 prova de treino.',cr_d2:'Nas últimas provas: pelo menos 3, com média de até 4 erros.',cr_d3:'As 5 últimas provas com até 3 erros cada, e no máximo 2 temas difíceis.',cr_d4:'Tudo da etapa anterior e mais os 6 pontos abaixo.',
+cr_last:'Para a última etapa',cr_now:'Você está aqui'});
+Object.assign(T2.es,{cr_t:'Todos los criterios',cr_s:'Cómo decide MEL en qué etapa estás. Es la misma regla de la pantalla Progreso.',cr_back:'Progreso',
+cr_d0:'Todavía no hay ningún examen de práctica.',cr_d1:'Ya has hecho al menos 1 examen de práctica.',cr_d2:'En los últimos exámenes: al menos 3, con una media de hasta 4 fallos.',cr_d3:'Los 5 últimos exámenes con hasta 3 fallos cada uno, y como máximo 2 temas difíciles.',cr_d4:'Todo lo de la etapa anterior y además los 6 puntos de abajo.',
+cr_last:'Para la última etapa',cr_now:'Estás aquí'});
+VIEWS.ready=()=>{RENDER=VIEWS.ready;const rd=prontidao();
+app.innerHTML=`<section class="wrap pad m3"><button class="back" data-act="go" data-arg="evo">${t2('cr_back')}</button>${head2(t2('cr_t'),t2('cr_s'))}
+<ol class="ladder3">${[0,1,2,3,4].map(i=>`<li class="${i<rd.k?'done':i===rd.k?'cur':''}"><span class="pn3">${i<rd.k?ic('check'):i+1}</span><span class="pt3"><b>${t2('st'+i)}</b><small>${t2('cr_d'+i)}</small>${i===rd.k?`<em>${t2('cr_now')}</em>`:''}</span></li>`).join('')}</ol>
+<h2 class="sec3">${t2('cr_last')}</h2><ul class="crit3">${rd.c3.map(x=>`<li class="${x[1]?'ok':''}">${x[1]?ic('check'):'<i></i>'}<span>${t2(x[0],x[0]==='nx3f'?{a:rd.seen}:undefined)}</span></li>`).join('')}</ul>
+<p class="small2">${t2('rd_note')}</p>
+<p><button class="link3" data-act="go" data-arg="passport">${t2('e_pass')} ›</button></p></section>`};
 ACT.bk2=()=>{go('settings');requestAnimationFrame(()=>{const el=document.getElementById('bksec');if(el)el.scrollIntoView({block:'start'})})};
 
 
